@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+output/_slide_imgs/
+output/_bank_soal_slide_imgs/
+output/_slides_deck.html
+output/_bank_soal_slides.html
+Thumbs.db
+.DS_Store
