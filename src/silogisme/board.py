@@ -427,7 +427,7 @@ def build_board_state3():
 
 if __name__ == "__main__":
     import pathlib
-    out_dir = pathlib.Path(__file__).resolve().parent.parent / "output"
+    out_dir = pathlib.Path(__file__).resolve().parent.parent.parent / "output" / "silogisme"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "board_state1.svg").write_text(build_board_state1(), encoding="utf-8")
     (out_dir / "board_state2.svg").write_text(build_board_state2(), encoding="utf-8")

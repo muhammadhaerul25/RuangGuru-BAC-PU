@@ -4,7 +4,7 @@ import pathlib
 import subprocess
 import re
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 

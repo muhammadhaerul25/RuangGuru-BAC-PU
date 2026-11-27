@@ -1,20 +1,25 @@
 # -*- coding: utf-8 -*-
 """Generator Aplikasi Slide Interaktif HTML Mandiri (Clean White-Dominated, Alur Sesi):
-- Bank_Soal_UTBK_SNBT_Reg3_PU_2026_2027_Interactive.html
-- output/Bank_Soal_UTBK_SNBT_Reg3_PU_2026_2027_Interactive.html
+- index.html (entrypoint GitHub Pages di root)
+- output/bank_soal/TS-0X4L6GF1_Bank_Soal_Interactive.html
 
 Alur 90 Panel:
 - Slide 1         : Cover polos white-dominated + logo Ruangguru
 - Slide 2         : Bagaimana Sesi Ini Berjalan (alur 4 tahap)
 - Slide 3, 6, ... : Slide Transisi kreatif & custom menuju tiap soal
 - Slide 4, 7, ... : Slide Soal (1..29) dengan timer adaptif (35 dtk - 3 menit)
-- Slide 5, 8, ... : Slide Pembahasan & Reveal Jawaban (mentor jelaskan langkah dulu, lalu klik Reveal Kunci Jawaban)
+- Slide 5, 8, ... : Slide Pembahasan & Reveal Jawaban
 - Slide 90        : Ringkasan Skor & Analitik
 """
 import json
 import pathlib
+import sys
 
-from bank_soal_data import (
+_SRC_DIR = pathlib.Path(__file__).resolve().parent.parent
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
+from bank_soal.data import (
     DECK_META,
     QUESTIONS,
     SESSION_FLOW,
@@ -23,7 +28,7 @@ from bank_soal_data import (
     render_visual,
 )
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = _SRC_DIR.parent
 
 
 def _fmt_duration(sec):
@@ -1546,13 +1551,12 @@ document.addEventListener("keydown", e => {{
 
 def main():
     html_str = build_interactive_html()
-    fname = "Bank_Soal_UTBK_SNBT_Reg3_PU_2026_2027_Interactive.html"
-    out_dir = ROOT / "output"
+    fname = "TS-0X4L6GF1_Bank_Soal_Interactive.html"
+    out_dir = ROOT / "output" / "bank_soal"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / fname).write_text(html_str, encoding="utf-8")
-    (ROOT / fname).write_text(html_str, encoding="utf-8")
     (ROOT / "index.html").write_text(html_str, encoding="utf-8")
-    print(f"Generated {fname} + index.html ({len(html_str):,} bytes) with {len(QUESTIONS)} questions.")
+    print(f"Generated output/bank_soal/{fname} + index.html ({len(html_str):,} bytes) with {len(QUESTIONS)} questions.")
 
 
 if __name__ == "__main__":

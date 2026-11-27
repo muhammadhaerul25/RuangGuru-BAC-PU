@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Generator Slide Deck Clean White-Dominated (PDF & PPTX 16:9) + Ekstraksi Markdown:
-- Bank_Soal_UTBK_SNBT_Reg3_PU_2026_2027.pdf
-- Bank_Soal_UTBK_SNBT_Reg3_PU_2026_2027.pptx
-- output/Ekstraksi_Teks_TS-0X4L6GF1.md
+- output/bank_soal/TS-0X4L6GF1_Bank_Soal_Slides.pdf
+- output/bank_soal/TS-0X4L6GF1_Bank_Soal_Slides.pptx
+- data/extracted/TS-0X4L6GF1_Bank_Soal_Ekstraksi.md
 
 Struktur 89 Slide:
   Slide 1       : Cover polos white-dominated + logo Ruangguru
@@ -13,9 +13,14 @@ Struktur 89 Slide:
 """
 import pathlib
 import subprocess
+import sys
 import pymupdf
 
-from bank_soal_data import (
+_SRC_DIR = pathlib.Path(__file__).resolve().parent.parent
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
+from bank_soal.data import (
     DECK_META,
     QUESTIONS,
     SESSION_FLOW,
@@ -25,7 +30,7 @@ from bank_soal_data import (
     render_visual,
 )
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = _SRC_DIR.parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 SLIDE_CSS = """
@@ -847,7 +852,7 @@ def build_pptx_from_pdf(pdf_path, pptx_path):
     blank_layout = prs.slide_layouts[6]
 
     doc = pymupdf.open(pdf_path)
-    tmp_dir = ROOT / "output" / "_bank_soal_slide_imgs"
+    tmp_dir = ROOT / "output" / "bank_soal" / "_slide_imgs"
     tmp_dir.mkdir(parents=True, exist_ok=True)
     for old_png in tmp_dir.glob("slide_*.png"):
         old_png.unlink()
@@ -862,23 +867,20 @@ def build_pptx_from_pdf(pdf_path, pptx_path):
 
 
 def main():
-    out_dir = ROOT / "output"
+    out_dir = ROOT / "output" / "bank_soal"
     out_dir.mkdir(parents=True, exist_ok=True)
+    extracted_dir = ROOT / "data" / "extracted"
+    extracted_dir.mkdir(parents=True, exist_ok=True)
 
-    md_out = out_dir / "Ekstraksi_Teks_TS-0X4L6GF1.md"
+    md_out = extracted_dir / "TS-0X4L6GF1_Bank_Soal_Ekstraksi.md"
     export_extracted_markdown(md_out)
 
     html, total = build_all_slides()
     html_path = out_dir / "_bank_soal_slides.html"
     html_path.write_text(html, encoding="utf-8")
 
-    pdf_name = "Bank_Soal_UTBK_SNBT_Reg3_PU_2026_2027.pdf"
-    pptx_name = "Bank_Soal_UTBK_SNBT_Reg3_PU_2026_2027.pptx"
-
-    pdf_out = out_dir / pdf_name
-    pdf_root = ROOT / pdf_name
-    pptx_out = out_dir / pptx_name
-    pptx_root = ROOT / pptx_name
+    pdf_out = out_dir / "TS-0X4L6GF1_Bank_Soal_Slides.pdf"
+    pptx_out = out_dir / "TS-0X4L6GF1_Bank_Soal_Slides.pptx"
 
     subprocess.run([
         CHROME,
@@ -890,10 +892,7 @@ def main():
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
 
     html_path.unlink(missing_ok=True)
-    pdf_root.write_bytes(pdf_out.read_bytes())
-
     build_pptx_from_pdf(pdf_out, pptx_out)
-    pptx_root.write_bytes(pptx_out.read_bytes())
 
     doc = pymupdf.open(pdf_out)
     print(f"Expected slides: {total} | Actual PDF slides: {len(doc)}")

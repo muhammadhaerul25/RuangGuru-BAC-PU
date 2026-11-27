@@ -12,7 +12,7 @@ import pymupdf
 
 from board import build_board_state1, build_board_state2, build_board_state3
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 SLIDE_CSS = """
@@ -636,7 +636,7 @@ def build_pptx_from_pdf(pdf_path, pptx_path):
     blank_layout = prs.slide_layouts[6]
 
     doc = pymupdf.open(pdf_path)
-    tmp_dir = ROOT / "output" / "_slide_imgs"
+    tmp_dir = ROOT / "output" / "silogisme" / "_slide_imgs"
     tmp_dir.mkdir(parents=True, exist_ok=True)
     for i, pg in enumerate(doc, 1):
         pix = pg.get_pixmap(dpi=200)
@@ -649,19 +649,14 @@ def build_pptx_from_pdf(pdf_path, pptx_path):
 
 
 def main():
-    out_dir = ROOT / "output"
+    out_dir = ROOT / "output" / "silogisme"
     out_dir.mkdir(parents=True, exist_ok=True)
     html, total = build_all_slides()
     html_path = out_dir / "_slides_deck.html"
     html_path.write_text(html, encoding="utf-8")
 
-    pdf_name = "Slides_Whiteboard_and_Script_PU_Silogisme_Brain_Academy.pdf"
-    pptx_name = "Slides_Whiteboard_and_Script_PU_Silogisme_Brain_Academy.pptx"
-
-    pdf_out = out_dir / pdf_name
-    pdf_root = ROOT / pdf_name
-    pptx_out = out_dir / pptx_name
-    pptx_root = ROOT / pptx_name
+    pdf_out = out_dir / "PU_Silogisme_Slides_Whiteboard_Script.pdf"
+    pptx_out = out_dir / "PU_Silogisme_Slides_Whiteboard_Script.pptx"
 
     subprocess.run([
         CHROME, "--headless=new", "--disable-gpu",
@@ -671,10 +666,7 @@ def main():
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90)
 
     html_path.unlink(missing_ok=True)
-    pdf_root.write_bytes(pdf_out.read_bytes())
-
     build_pptx_from_pdf(pdf_out, pptx_out)
-    pptx_root.write_bytes(pptx_out.read_bytes())
 
     doc = pymupdf.open(pdf_out)
     print(f"Slides expected: {total} | Actual PDF slides: {len(doc)}")

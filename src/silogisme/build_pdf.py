@@ -9,7 +9,7 @@ from pages2 import module1, module2, module3, module4, module5
 from pages3 import strategy1, strategy2, wb1, wb2, wb3, wb4, bg1, bg2, we1, we2
 from pages4 import qbank_pages, answer_key_page, checklist_page, quick_reference_page
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 
@@ -115,7 +115,7 @@ def assemble_pages():
 
 
 def build_html(pages):
-    css = (ROOT / "src" / "style.css").read_text(encoding="utf-8")
+    css = (ROOT / "src" / "silogisme" / "style.css").read_text(encoding="utf-8")
     total = len(pages)
     page_divs = []
     for i, p in enumerate(pages, 1):
@@ -147,10 +147,9 @@ def main():
     html_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(html, encoding="utf-8")
 
-    pdf_name = "Teaching_Material_Microteaching_PU_Silogisme_Brain_Academy.pdf"
+    pdf_name = "PU_Silogisme_Teaching_Material.pdf"
     pdf_temp = ROOT / "build_check" / "temp_master.pdf"
-    pdf_root = ROOT / pdf_name
-    pdf_out = ROOT / "output" / pdf_name
+    pdf_out = ROOT / "output" / "silogisme" / pdf_name
     pdf_out.parent.mkdir(parents=True, exist_ok=True)
 
     subprocess.run([
@@ -160,12 +159,7 @@ def main():
         html_path.resolve().as_uri()
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90)
 
-    data = pdf_temp.read_bytes()
-    pdf_out.write_bytes(data)
-    try:
-        pdf_root.write_bytes(data)
-    except PermissionError:
-        print("Note: root PDF is locked by viewer; updated output/ copy.")
+    pdf_out.write_bytes(pdf_temp.read_bytes())
 
     doc = pymupdf.open(pdf_temp)
     print(f"Expected pages: {len(pages)} | Actual PDF pages: {len(doc)}")

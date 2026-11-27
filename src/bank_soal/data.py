@@ -7,7 +7,8 @@ import html as html_lib
 import pathlib
 import re
 
-LOGO_PATH = pathlib.Path(__file__).resolve().parent / "assets" / "rg_logo.png"
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+LOGO_PATH = ROOT / "assets" / "ruangguru_logo.png"
 
 DECK_META = {
     "code": "TS-0X4L6GF1",
