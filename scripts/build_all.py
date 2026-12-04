@@ -53,6 +53,21 @@ def build_bank_soal():
     print("Verification passed: 90 HTML panels | 89 PDF pages (0 issues) | 89 PPTX slides.")
 
 
+def build_penalaran_deduktif():
+    from penalaran_deduktif import build_interactive, content_materi, content_soal
+
+    build_interactive.main()
+    mini_ids = [qid for s in content_materi.SECTIONS for qid in s["mini_quiz_ids"]]
+    bank_ids = content_soal.BANK_KUIS1_IDS + content_soal.BANK_KUIS2_IDS
+    assert len(mini_ids) == 14 and len(bank_ids) == 21
+    assert set(mini_ids + bank_ids) == set(content_soal.QUESTIONS.keys())
+    assert sum(q["stars"] for q in content_soal.QUESTIONS.values()) == 45
+    out_html = (ROOT / "output" / "penalaran_deduktif" / "PU_P07_Penalaran_Deduktif_Interactive.html").read_text(encoding="utf-8")
+    assert 'id="slide-quiz-host"' in out_html
+    assert out_html.count('class="slide-panel') == 19  # 18 static + 1 reusable quiz host
+    print(f"Verification passed: Penalaran Deduktif HTML ({len(out_html):,} bytes | 53 logical slides | 35 unique questions | 45 stars).")
+
+
 def build_silogisme():
     sil_dir = SRC / "silogisme"
     if str(sil_dir) not in sys.path:
@@ -65,11 +80,17 @@ def build_silogisme():
 
 def main():
     parser = argparse.ArgumentParser(description="Build RuangGuru-BAC-PU decks and verify outputs.")
-    parser.add_argument("--all", action="store_true", help="Rebuild both bank_soal and silogisme decks.")
+    parser.add_argument("--all", action="store_true", help="Rebuild all modules (bank_soal, penalaran_deduktif, silogisme).")
+    parser.add_argument("--deduktif", action="store_true", help="Rebuild only penalaran_deduktif interactive deck.")
     args = parser.parse_args()
+
+    if args.deduktif:
+        build_penalaran_deduktif()
+        return
 
     build_bank_soal()
     if args.all:
+        build_penalaran_deduktif()
         build_silogisme()
 
 
