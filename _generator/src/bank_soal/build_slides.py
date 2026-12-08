@@ -30,7 +30,8 @@ from bank_soal.data import (
     render_visual,
 )
 
-ROOT = _SRC_DIR.parent
+GEN_DIR = _SRC_DIR.parent
+ROOT = GEN_DIR.parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 SLIDE_CSS = """
@@ -852,7 +853,7 @@ def build_pptx_from_pdf(pdf_path, pptx_path):
     blank_layout = prs.slide_layouts[6]
 
     doc = pymupdf.open(pdf_path)
-    tmp_dir = ROOT / "output" / "bank_soal" / "_slide_imgs"
+    tmp_dir = GEN_DIR / ".cache" / "bank_soal_imgs"
     tmp_dir.mkdir(parents=True, exist_ok=True)
     for old_png in tmp_dir.glob("slide_*.png"):
         old_png.unlink()
@@ -867,20 +868,22 @@ def build_pptx_from_pdf(pdf_path, pptx_path):
 
 
 def main():
-    out_dir = ROOT / "output" / "bank_soal"
+    out_dir = ROOT / "Materi" / "03 - Bank Soal UTBK SNBT (29 Soal)"
     out_dir.mkdir(parents=True, exist_ok=True)
-    extracted_dir = ROOT / "data" / "extracted"
-    extracted_dir.mkdir(parents=True, exist_ok=True)
+    ref_dir = out_dir / "Bahan Referensi"
+    ref_dir.mkdir(parents=True, exist_ok=True)
+    cache_dir = GEN_DIR / ".cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
 
-    md_out = extracted_dir / "TS-0X4L6GF1_Bank_Soal_Ekstraksi.md"
+    md_out = ref_dir / "Ekstraksi Teks Bank Soal.md"
     export_extracted_markdown(md_out)
 
     html, total = build_all_slides()
-    html_path = out_dir / "_bank_soal_slides.html"
+    html_path = cache_dir / "_bank_soal_slides.html"
     html_path.write_text(html, encoding="utf-8")
 
-    pdf_out = out_dir / "TS-0X4L6GF1_Bank_Soal_Slides.pdf"
-    pptx_out = out_dir / "TS-0X4L6GF1_Bank_Soal_Slides.pptx"
+    pdf_out = out_dir / "Presentasi - Bank Soal UTBK SNBT.pdf"
+    pptx_out = out_dir / "Presentasi - Bank Soal UTBK SNBT.pptx"
 
     subprocess.run([
         CHROME,

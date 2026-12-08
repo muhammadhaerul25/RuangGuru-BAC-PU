@@ -4,12 +4,13 @@ import pathlib
 import subprocess
 import re
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+GEN_DIR = pathlib.Path(__file__).resolve().parent.parent.parent
+CACHE_DIR = GEN_DIR / ".cache" / "silogisme"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 
 def check():
-    html = (ROOT / "build_check" / "document.html").read_text(encoding="utf-8")
+    html = (CACHE_DIR / "document.html").read_text(encoding="utf-8")
     script = """
     <script>
     window.addEventListener('load', function() {
@@ -35,7 +36,7 @@ def check():
     });
     </script>
     """
-    chk_path = ROOT / "build_check" / "check_fit.html"
+    chk_path = CACHE_DIR / "check_fit.html"
     chk_path.write_text(html.replace("</body>", script + "</body>"), encoding="utf-8")
     proc = subprocess.run(
         [CHROME, "--headless=new", "--disable-gpu", "--dump-dom", chk_path.resolve().as_uri()],

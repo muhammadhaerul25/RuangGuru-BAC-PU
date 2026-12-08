@@ -2,9 +2,6 @@
 __pycache__/
 *.pyc
 build_check/
-output/**/_*/
-output/**/_*.html
-output/_*/
-output/_*.html
+_generator/.cache/
 Thumbs.db
 .DS_Store

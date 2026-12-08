@@ -5,8 +5,8 @@ Sumber: Panduan Mengajar & Bank Aktivitas Siswa — Brain Academy by Ruangguru.
 import base64
 import pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-LOGO_PATH = ROOT / "assets" / "ruangguru_logo.png"
+GEN_DIR = pathlib.Path(__file__).resolve().parent.parent.parent
+LOGO_PATH = GEN_DIR / "assets" / "ruangguru_logo.png"
 
 
 def logo_data_uri() -> str:

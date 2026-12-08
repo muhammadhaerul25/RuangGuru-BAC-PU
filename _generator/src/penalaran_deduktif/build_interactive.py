@@ -22,7 +22,7 @@ if str(_SRC_DIR) not in sys.path:
 from penalaran_deduktif.content_materi import DECK_META, SECTIONS, logo_data_uri
 from penalaran_deduktif.content_soal import BANK_KUIS1_IDS, BANK_KUIS2_IDS, QUESTIONS
 
-ROOT = _SRC_DIR.parent
+ROOT = _SRC_DIR.parent.parent
 
 
 def _minify_css(css: str) -> str:
@@ -400,6 +400,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2.5px
 .nav-btn {
   background: #FFFFFF; border: 1px solid var(--line); color: var(--ink-2);
   border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all .15s ease;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
 }
 .nav-btn:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
 .nav-btn.is-active { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
@@ -1644,6 +1645,7 @@ window.addEventListener("hashchange", () => {{
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
+        <a class="nav-btn" href="../../index.html" title="Kembali ke Beranda Semua Materi">&#8962; Beranda</a>
         <img class="topbar-logo rg-logo" alt="Ruangguru" onclick="goToSlide(0)" title="Kembali ke Cover">
         <span class="topbar-title">{DECK_META["topic"]} &middot; {DECK_META["code"]}</span>
         <button type="button" class="star-live-pill" id="star-live-pill" onclick="goToSlide({summary_idx})" title="Lihat Rekap Bintang StarChamp">&#11088; 0 / {DECK_META["total_stars"]}</button>
@@ -1714,9 +1716,9 @@ window.addEventListener("hashchange", () => {{
 
 def main():
     html_str = build_interactive_html()
-    out_dir = ROOT / "output" / "penalaran_deduktif"
+    out_dir = ROOT / "Materi" / "01 - Penalaran Deduktif (Pertemuan 07)"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "PU_P07_Penalaran_Deduktif_Interactive.html"
+    out_path = out_dir / "Slide Interaktif - Penalaran Deduktif (P07).html"
     out_path.write_text(html_str, encoding="utf-8")
     print(f"Generated {out_path.relative_to(ROOT)} ({len(html_str):,} bytes)")
 

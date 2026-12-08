@@ -28,7 +28,7 @@ from bank_soal.data import (
     render_visual,
 )
 
-ROOT = _SRC_DIR.parent
+ROOT = _SRC_DIR.parent.parent
 
 
 def _fmt_duration(sec):
@@ -396,7 +396,7 @@ button:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 2px; }
 .nav-btn {
   background: #FFFFFF; border: 1px solid var(--line); color: var(--ink-2);
   border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-  transition: all .15s ease;
+  transition: all .15s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
 }
 .nav-btn:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
 .nav-btn.is-active { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
@@ -1501,6 +1501,7 @@ document.addEventListener("keydown", e => {{
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
+        <a class="nav-btn" href="../../index.html" title="Kembali ke Beranda Semua Materi">&#8962; Beranda</a>
         <img class="topbar-logo" src="{logo_uri}" alt="Ruangguru" onclick="goToSlide(0)" title="Kembali ke Cover">
         <span class="topbar-title">{DECK_META["title"]} &middot; {DECK_META["code"]}</span>
       </div>
@@ -1551,12 +1552,12 @@ document.addEventListener("keydown", e => {{
 
 def main():
     html_str = build_interactive_html()
-    fname = "TS-0X4L6GF1_Bank_Soal_Interactive.html"
-    out_dir = ROOT / "output" / "bank_soal"
+    fname = "Slide Interaktif - Bank Soal UTBK SNBT.html"
+    out_dir = ROOT / "Materi" / "03 - Bank Soal UTBK SNBT (29 Soal)"
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / fname).write_text(html_str, encoding="utf-8")
-    (ROOT / "index.html").write_text(html_str, encoding="utf-8")
-    print(f"Generated output/bank_soal/{fname} + index.html ({len(html_str):,} bytes) with {len(QUESTIONS)} questions.")
+    out_path = out_dir / fname
+    out_path.write_text(html_str, encoding="utf-8")
+    print(f"Generated {out_path.relative_to(ROOT)} ({len(html_str):,} bytes) with {len(QUESTIONS)} questions.")
 
 
 if __name__ == "__main__":
