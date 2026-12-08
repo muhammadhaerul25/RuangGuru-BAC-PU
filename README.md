@@ -12,7 +12,7 @@ Kumpulan bahan ajar, slide presentasi interaktif, bank soal bertimer, dan modul 
 | No | Folder Materi | Isi Siap Pakai |
 | :---: | :--- | :--- |
 | **01** | `Materi/01 - Penalaran Deduktif (Pertemuan 07)/` | Slide Presentasi HTML Interaktif (7 bagian materi, 53 slide, 35 soal, 45 ⭐) |
-| **02** | `Materi/02 - Penalaran Induktif (Pertemuan 08)/` | Slide Presentasi HTML Interaktif (6 bagian materi interaktif, 42 slide, 30 soal, 30 ⭐) |
+| **02** | `Materi/02 - Penalaran Induktif (Pertemuan 08)/` | Slide Presentasi HTML Interaktif (6 bagian materi interaktif, 43 slide, 30 soal, 30 ⭐) |
 | **03** | `Materi/03 - Bank Soal UTBK SNBT (29 Soal)/` | Slide Interaktif HTML (Easy → Medium → Hard), Presentasi PDF & PPTX, plus `Bahan Referensi/` (soal asli PDF & ekstraksi teks) |
 | **04** | `Materi/04 - Microteaching Silogisme/` | Modul Ajar PDF, Slide & Naskah Papan Tulis (PDF & PPTX), serta `Gambar Papan Tulis/` (Papan 1–3) |
 

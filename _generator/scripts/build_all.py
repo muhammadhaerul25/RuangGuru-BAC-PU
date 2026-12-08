@@ -92,8 +92,8 @@ def build_penalaran_induktif():
         ROOT / "Materi" / "02 - Penalaran Induktif (Pertemuan 08)" / "Slide Interaktif - Penalaran Induktif (P08).html"
     ).read_text(encoding="utf-8")
     assert 'id="slide-quiz-host"' in out_html
-    assert out_html.count('class="slide-panel') == 13
-    print(f"Verification passed: Penalaran Induktif HTML ({len(out_html):,} bytes | 42 logical slides | 30 questions | 30 stars).")
+    assert out_html.count('class="slide-panel') == 14
+    print(f"Verification passed: Penalaran Induktif HTML ({len(out_html):,} bytes | 43 logical slides | 30 questions | 30 stars).")
 
 
 def build_silogisme():

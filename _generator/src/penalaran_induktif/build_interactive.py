@@ -48,7 +48,7 @@ def _build_cover_slide(section_first_idx: dict, bank_start_idx: int, mini_count:
     </div>
     <h1 class="cover-h1">{DECK_META["topic"]}</h1>
     <div class="cover-sub">{DECK_META["title"]}</div>
-    <p class="cover-desc">Materi ringkas dengan <b>simulasi interaktif di setiap topik</b>, diselingi <b>{mini_count} Mini Kuis bertimer</b> dan <b>{bank_count} Bank Soal</b> (target <b>&#11088; {DECK_META["total_stars"]}</b>).</p>
+    <p class="cover-desc">Materi visual ringkas lengkap dengan <b>ilustrasi &amp; bedah contoh nyata</b>, diselingi <b>{mini_count} Mini Kuis bertimer</b> dan <b>{bank_count} Bank Soal interaktif</b> (target <b>&#11088; {DECK_META["total_stars"]}</b>).</p>
     <div class="cov-chips">{topic_chips}</div>
     <div class="cover-actions">
       <button type="button" class="btn-pri lg" id="btn-start-main" onclick="startPresentation()">Mulai Presentasi &rarr;</button>
@@ -522,6 +522,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .cmp-item.hi { background: var(--teal-s); border-color: var(--teal-b); }
 .cmp-item span { font-size: 11px; font-weight: 700; color: var(--mut); }
 .cmp-item b { font-size: 13px; color: var(--ink); }
+.cmp-item small { font-size: 11.5px; line-height: 1.35; color: var(--ink-2); margin-top: 2px; }
 .eq-card { background: var(--teal-s); border: 1px solid var(--teal-b); border-radius: 12px; padding: 13px 16px; display: flex; flex-direction: column; gap: 5px; }
 .eq-line { font-family: "Consolas", monospace; font-size: 15px; font-weight: 800; color: var(--ink); }
 .eq-res { font-size: 13.5px; color: var(--teal-d); font-weight: 600; }
@@ -530,11 +531,36 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .tip-line { background: var(--warn-s); border: 1px solid var(--warn-b); border-radius: 10px; padding: 10px 13px; font-size: 13px; line-height: 1.45; color: var(--warn-i); }
 .min-svg { width: 100%; max-width: 450px; height: auto; display: block; margin: 2px auto; }
 
+/* Deduktif vs Induktif Comparison Table & Examples */
+.cmp-tbl-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.4; }
+.cmp-tbl th { background: var(--soft); color: var(--ink); font-weight: 800; padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.cmp-tbl th.hi { background: var(--teal-s); color: var(--teal-d); }
+.cmp-tbl td { padding: 8.5px 10px; border-bottom: 1px solid var(--line-s); color: var(--ink-2); vertical-align: top; }
+.cmp-tbl tr:last-child td { border-bottom: none; }
+.cmp-tbl td.hi { background: #FAFFFE; color: var(--ink); }
+.cmp-tbl small { color: var(--mut); font-size: 11px; }
+
+.ex-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ex-card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; }
+.ex-card.hi { border-color: var(--teal-b); background: var(--teal-s); }
+.ex-card.no { border-color: var(--no-b); background: var(--no-s); }
+.ex-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--mut); text-transform: uppercase; }
+.ex-lbl.hi { color: var(--teal-d); }
+.ex-lbl.no { color: var(--no); }
+.ex-card p { margin: 0; font-size: 12.5px; line-height: 1.42; color: var(--ink-2); }
+.ex-res { font-size: 12px; line-height: 1.38; color: var(--ink); padding-top: 4px; border-top: 1px dashed var(--line); }
+.ex-res.hi { border-top-color: var(--teal-b); color: var(--teal-d); }
+.ex-res.no { border-top-color: var(--no-b); color: #991B1B; }
+.ex-res small { color: var(--mut); }
+
 /* Direct-View 6 Steps, 4 Traps & Rule Stack */
 .trap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.trap-card { background: var(--no-s); border: 1px solid var(--no-b); border-radius: 10px; padding: 8px 11px; display: flex; flex-direction: column; gap: 2px; }
+.trap-card { background: var(--no-s); border: 1px solid var(--no-b); border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 3px; }
 .trap-card b { font-size: 12.5px; color: var(--no); }
-.trap-card span { font-size: 12px; line-height: 1.38; color: #7F1D1D; }
+.trap-card span { font-size: 12px; line-height: 1.36; color: #7F1D1D; }
+.trap-ex { margin-top: 2px; padding: 4px 7px; border-radius: 6px; background: rgba(255,255,255,0.78); font-size: 11.5px; line-height: 1.34; color: #991B1B; }
+.trap-ex b { font-size: 11.5px; color: var(--no); }
 
 .flow-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
 .flow-list li {
@@ -561,81 +587,29 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .rule-row.no b { color: var(--no); }
 .rule-row.info { background: var(--info-s); border-color: var(--info-b); }
 .rule-row.info b { color: var(--info); }
+.rule-row.warn { background: var(--warn-s); border-color: var(--warn-b); }
+.rule-row.warn b { color: var(--warn-i); }
+.rule-row small { display: inline-block; margin-top: 2px; font-size: 11.5px; color: var(--ink-2); }
+
+.ex-mini-box { background: var(--soft); border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; }
+.emb-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.07em; color: var(--mut); }
+.emb-txt { font-size: 12.5px; line-height: 1.4; color: var(--ink); }
+.emb-row { font-size: 12px; line-height: 1.38; color: var(--ink-2); display: flex; align-items: baseline; gap: 6px; }
+.tag-ok, .tag-no { flex-shrink: 0; font-size: 10px; font-weight: 800; padding: 1.5px 7px; border-radius: 999px; }
+.tag-ok { background: var(--ok-s); color: var(--ok); border: 1px solid var(--ok-b); }
+.tag-no { background: var(--no-s); color: var(--no); border: 1px solid var(--no-b); }
 
 .chk-inline { display: flex; flex-wrap: wrap; gap: 6px; }
 .chk-inline .chk-pill { flex: 1; min-width: 118px; padding: 7px 10px; font-size: 12.5px; }
 
-/* Segmented Tabs, Simulators, Bridge & Checklist */
+/* Segmented Tabs (Quiz Explanation) */
 .seg-tabs { display: inline-flex; background: var(--soft-2); border-radius: 10px; padding: 3px; gap: 3px; align-self: flex-start; }
 .seg-btn {
   border: none; background: transparent; border-radius: 8px; padding: 6px 12px;
   font-size: 12px; font-weight: 700; color: var(--mut); cursor: pointer; font-family: inherit; transition: all .15s;
 }
 .seg-btn.is-active { background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
-.tab-pane { display: none; flex-direction: column; gap: 10px; }
-.tab-pane.is-active { display: flex; }
-
 .mini-stem { font-size: 13.5px; line-height: 1.48; color: var(--ink); background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; }
-.sim-box { display: flex; flex-direction: column; gap: 9px; }
-.sim-btns { display: flex; flex-direction: column; gap: 6px; }
-.sim-opt {
-  width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 10px;
-  background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px;
-  font-size: 13px; line-height: 1.4; color: var(--ink); cursor: pointer; font-family: inherit; transition: all .15s;
-}
-.sim-opt:hover { border-color: var(--teal); }
-.sim-opt.is-active[data-verdict="ok"] { border-color: var(--ok); background: var(--ok-s); }
-.sim-opt.is-active[data-verdict="no"] { border-color: var(--no); background: var(--no-s); }
-.sim-opt.is-active[data-verdict="info"] { border-color: var(--info); background: var(--info-s); }
-.sim-key {
-  flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--soft-2); color: var(--ink-2);
-  font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
-}
-.sim-opt.is-active[data-verdict="ok"] .sim-key { background: var(--ok); color: #FFFFFF; }
-.sim-opt.is-active[data-verdict="no"] .sim-key { background: var(--no); color: #FFFFFF; }
-.sim-opt.is-active[data-verdict="info"] .sim-key { background: var(--info); color: #FFFFFF; }
-.sim-feedback {
-  display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px;
-  font-size: 12.5px; line-height: 1.44; border: 1px solid var(--ok-b); background: var(--ok-s); color: var(--ink);
-}
-.sim-feedback.no { border-color: var(--no-b); background: var(--no-s); }
-.sim-feedback.info { border-color: var(--info-b); background: var(--info-s); }
-.sim-feedback.idle { border-color: var(--line); background: #FFFFFF; color: var(--mut); border-style: dashed; }
-.sim-fb-tag { flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--ok); color: #FFFFFF; }
-.sim-feedback.no .sim-fb-tag { background: var(--no); }
-.sim-feedback.info .sim-fb-tag { background: var(--info); }
-.sim-feedback.idle .sim-fb-tag { background: var(--soft-2); color: var(--mut); }
-
-/* Bridge Negation Lab */
-.bridge-lab { display: flex; flex-direction: column; gap: 10px; }
-.br-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
-.br-node { background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
-.br-node span { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: var(--mut); }
-.br-node b { font-size: 13px; line-height: 1.35; color: var(--ink); }
-.br-mid { border-style: dashed; border-color: var(--warn); background: var(--warn-s); }
-.br-mid span { color: var(--warn-i); }
-.br-mid.negated { border-color: var(--no); background: var(--no-s); }
-.br-mid.negated span { color: var(--no); }
-.br-arrow, .br-down { text-align: center; font-weight: 800; color: var(--mut); font-size: 16px; }
-.br-claim { border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; border: 1.5px solid var(--ok-b); background: var(--ok-s); }
-.br-claim span { font-size: 10.5px; font-weight: 800; color: var(--ok); letter-spacing: 0.06em; }
-.br-claim b { font-size: 13.5px; color: var(--ink); }
-.br-claim.no { border-color: var(--no-b); background: var(--no-s); }
-.br-claim.no span { color: var(--no); }
-.btn-negate {
-  align-self: flex-start; background: var(--ink); color: #FFFFFF; border: none; border-radius: 9px;
-  padding: 9px 15px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .15s;
-}
-.btn-negate:hover { background: var(--teal-d); }
-
-/* Definition Checklist Lab */
-.chk-lab { display: flex; flex-direction: column; gap: 7px; }
-.chk-pill {
-  display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 10px;
-  border: 1.5px solid var(--line); background: var(--soft); font-size: 13.5px; font-weight: 600; cursor: pointer;
-}
-.chk-pill.is-on { border-color: var(--ok-b); background: var(--ok-s); color: #065F46; }
-.chk-pill input { accent-color: var(--ok); width: 16px; height: 16px; cursor: pointer; }
 
 /* Transitions */
 .trans-panel { justify-content: center; align-items: center; min-height: calc(100vh - 104px); }
@@ -793,7 +767,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   .tb-title { display: none; }
 }
 @media (max-width: 580px) {
-  .map-grid, .kbd-grid, .cmp-row, .br-row, .trap-grid { grid-template-columns: 1fr; }
+  .map-grid, .kbd-grid, .cmp-row, .br-row, .trap-grid, .ex-duo, .sim-btns.sim-2col { grid-template-columns: 1fr; }
   .map-card.is-bank { grid-column: span 1; }
   .stage { padding: 14px; }
 }
@@ -828,7 +802,7 @@ let currentIdx = 0, lastVisitedIdx = 0;
 let soundEnabled = true, autoTimer = true, tvMode = false;
 let drawerFilter = "All", drawerQuery = "";
 let activeTimerId = null, activeTimerQid = null, lastTickMs = 0, tickSaveCounter = 0;
-let audioCtx = null, resetArmedTimer = null, bridgeNegated = false;
+let audioCtx = null, resetArmedTimer = null;
 
 const state = {{}};
 function initDefaultState() {{
@@ -900,57 +874,6 @@ function playTone(type) {{
     else {{ osc.frequency.setValueAtTime(660, now); osc.frequency.setValueAtTime(880, now+0.13); g.gain.setValueAtTime(0.065, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.32); }}
     osc.connect(g); g.connect(audioCtx.destination); osc.start(now); osc.stop(now+0.34);
   }} catch (e) {{}}
-}}
-
-/* Interactive Material Micro-Labs */
-function pickSimOption(btn) {{
-  const box = btn.closest(".sim-box"); if (!box) return;
-  const wasActive = btn.classList.contains("is-active");
-  box.querySelectorAll(".sim-opt").forEach(b => b.classList.remove("is-active"));
-  const fb = box.querySelector(".sim-feedback");
-  if (wasActive) {{
-    if (fb) {{
-      fb.className = "sim-feedback idle";
-      fb.querySelector(".sim-fb-tag").textContent = "Belum Dicek";
-      fb.querySelector(".sim-fb-txt").textContent = "Klik salah satu opsi di atas untuk menguji jawabannya.";
-    }}
-    return;
-  }}
-  btn.classList.add("is-active");
-  const v = btn.getAttribute("data-verdict") || "ok";
-  if (fb) {{
-    fb.className = "sim-feedback " + v;
-    fb.querySelector(".sim-fb-tag").textContent = btn.getAttribute("data-tag") || "";
-    fb.querySelector(".sim-fb-txt").textContent = btn.getAttribute("data-msg") || "";
-  }}
-}}
-function toggleNegateLab() {{
-  bridgeNegated = !bridgeNegated;
-  const mid = document.getElementById("br-mid"), midTxt = document.getElementById("br-mid-txt");
-  const claim = document.getElementById("br-claim"), cTag = document.getElementById("br-claim-tag"), cTxt = document.getElementById("br-claim-txt");
-  const btn = document.getElementById("btn-negate");
-  if (!mid || !claim) return;
-  mid.classList.toggle("negated", bridgeNegated);
-  mid.querySelector("span").textContent = bridgeNegated ? "ASUMSI DIINGKARI (NEGASI)" : "ASUMSI (NORMAL)";
-  midTxt.textContent = bridgeNegated ? "Botol sendiri hanya sekali pakai lalu dibuang" : "Botol sendiri dipakai berulang kali";
-  claim.className = "br-claim " + (bridgeNegated ? "no" : "ok");
-  cTag.textContent = bridgeNegated ? "ARGUMEN RUNTUH ✗" : "KLAIM BERDIRI KUAT ✓";
-  cTxt.textContent = bridgeNegated ? "Sampah plastik tidak berkurang! Terbukti asumsi ini wajib ada." : "Sampah plastik sekolah berkurang — argumen masuk akal!";
-  btn.textContent = bridgeNegated ? "↺ Kembalikan Asumsi Normal" : "⚡ Coba Uji Negasi (Ingkari Asumsi)";
-}}
-function syncDefLab() {{
-  const lab = document.getElementById("chk-lab"), out = document.getElementById("chk-out");
-  if (!lab || !out) return;
-  let on = 0;
-  lab.querySelectorAll(".chk-pill").forEach(p => {{
-    const c = p.querySelector("input").checked;
-    p.classList.toggle("is-on", c);
-    if (c) on += 1;
-  }});
-  const ok = on === 3;
-  out.className = "sim-feedback " + (ok ? "ok" : "no");
-  out.querySelector(".sim-fb-tag").textContent = ok ? "Memenuhi Definisi ✓" : ("Kurang " + (3 - on) + " Unsur ✗");
-  out.querySelector(".sim-fb-txt").textContent = ok ? "Semua 3 unsur (MW ∧ RB ∧ TJ) terpenuhi utuh!" : "Definisi kedisiplinan belajar belum lengkap — cari opsi yang memenuhi semua unsur!";
 }}
 
 /* Settings Popover */
