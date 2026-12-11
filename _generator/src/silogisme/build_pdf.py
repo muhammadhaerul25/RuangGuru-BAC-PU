@@ -151,7 +151,7 @@ def main():
 
     pdf_name = "Modul Ajar - Silogisme.pdf"
     pdf_temp = cache_dir / "temp_master.pdf"
-    pdf_out = ROOT / "Materi" / "04 - Microteaching Silogisme" / pdf_name
+    pdf_out = ROOT / "Materi" / "05 - Microteaching Silogisme" / pdf_name
     pdf_out.parent.mkdir(parents=True, exist_ok=True)
 
     subprocess.run([

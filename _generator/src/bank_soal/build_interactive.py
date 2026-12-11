@@ -1553,7 +1553,7 @@ document.addEventListener("keydown", e => {{
 def main():
     html_str = build_interactive_html()
     fname = "Slide Interaktif - Bank Soal UTBK SNBT.html"
-    out_dir = ROOT / "Materi" / "03 - Bank Soal UTBK SNBT (29 Soal)"
+    out_dir = ROOT / "Materi" / "04 - Bank Soal UTBK SNBT (29 Soal)"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / fname
     out_path.write_text(html_str, encoding="utf-8")

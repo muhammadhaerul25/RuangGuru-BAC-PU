@@ -650,7 +650,7 @@ def build_pptx_from_pdf(pdf_path, pptx_path):
 
 
 def main():
-    out_dir = ROOT / "Materi" / "04 - Microteaching Silogisme"
+    out_dir = ROOT / "Materi" / "05 - Microteaching Silogisme"
     out_dir.mkdir(parents=True, exist_ok=True)
     cache_dir = GEN_DIR / ".cache"
     cache_dir.mkdir(parents=True, exist_ok=True)

@@ -20,8 +20,8 @@ def build_portal():
     bp.main()
     idx_html = (ROOT / "index.html").read_text(encoding="utf-8")
     assert "Beranda Materi" in idx_html
-    assert idx_html.count('class="mat-card') == 4
-    print("Verification passed: Beranda Portal index.html (4 paket materi).")
+    assert idx_html.count('class="mat-card') == 5
+    print("Verification passed: Beranda Portal index.html (5 paket materi).")
 
 
 def build_bank_soal(with_slides: bool = True):
@@ -36,7 +36,7 @@ def build_bank_soal(with_slides: bool = True):
     assert [q["num"] for q in data.QUESTIONS] == list(range(1, 30))
     assert all(ranks[diffs[i]] <= ranks[diffs[i + 1]] for i in range(len(diffs) - 1))
 
-    mat_dir = ROOT / "Materi" / "03 - Bank Soal UTBK SNBT (29 Soal)"
+    mat_dir = ROOT / "Materi" / "04 - Bank Soal UTBK SNBT (29 Soal)"
     out_html = (mat_dir / "Slide Interaktif - Bank Soal UTBK SNBT.html").read_text(encoding="utf-8")
     assert out_html.count('class="slide-panel') == 90
     assert len(re.findall(r'id="btn-submit-\d+"', out_html)) == 29
@@ -96,6 +96,24 @@ def build_penalaran_induktif():
     print(f"Verification passed: Penalaran Induktif HTML ({len(out_html):,} bytes | 43 logical slides | 30 questions | 30 stars).")
 
 
+def build_penalaran_kuantitatif():
+    from penalaran_kuantitatif import build_interactive, content_materi, content_soal
+
+    build_interactive.main()
+    mini_ids = [qid for s in content_materi.SECTIONS for qid in s["mini_quiz_ids"]]
+    bank_ids = content_soal.BANK_PAKET_A_IDS + content_soal.BANK_PAKET_B_IDS
+    assert len(mini_ids) == 10 and len(bank_ids) == 20
+    assert set(mini_ids + bank_ids) == set(content_soal.QUESTIONS.keys())
+    assert len(mini_ids) + len(bank_ids) == len(content_soal.QUESTIONS)
+    assert sum(q["stars"] for q in content_soal.QUESTIONS.values()) == 30
+    out_html = (
+        ROOT / "Materi" / "03 - Penalaran Kuantitatif (Pertemuan 09)" / "Slide Interaktif - Penalaran Kuantitatif (P09).html"
+    ).read_text(encoding="utf-8")
+    assert 'id="slide-quiz-host"' in out_html
+    assert out_html.count('class="slide-panel') == 12
+    print(f"Verification passed: Penalaran Kuantitatif HTML ({len(out_html):,} bytes | 41 logical slides | 30 questions | 30 stars).")
+
+
 def build_silogisme():
     sil_dir = SRC / "silogisme"
     if str(sil_dir) not in sys.path:
@@ -113,6 +131,7 @@ def main():
     parser.add_argument("--portal", action="store_true", help="Rebuild only Beranda index.html.")
     parser.add_argument("--deduktif", action="store_true", help="Rebuild only Penalaran Deduktif (P07).")
     parser.add_argument("--induktif", action="store_true", help="Rebuild only Penalaran Induktif (P08).")
+    parser.add_argument("--kuantitatif", action="store_true", help="Rebuild only Penalaran Kuantitatif (P09).")
     args = parser.parse_args()
 
     if args.portal:
@@ -126,9 +145,14 @@ def main():
         build_penalaran_induktif()
         build_portal()
         return
+    if args.kuantitatif:
+        build_penalaran_kuantitatif()
+        build_portal()
+        return
     if args.html:
         build_penalaran_deduktif()
         build_penalaran_induktif()
+        build_penalaran_kuantitatif()
         build_bank_soal(with_slides=False)
         build_portal()
         return
@@ -137,6 +161,7 @@ def main():
     if args.all:
         build_penalaran_deduktif()
         build_penalaran_induktif()
+        build_penalaran_kuantitatif()
         build_silogisme()
     build_portal()
 

@@ -52,6 +52,18 @@ CATALOG = [
     },
     {
         "num": "03",
+        "eyebrow": "Pertemuan 09 · XII SMA",
+        "kind": "interaktif",
+        "format": "Slide Interaktif",
+        "dot": "teal",
+        "title": "Penalaran Kuantitatif",
+        "desc": "Alur 6 langkah kuantitatif, KaBaTaKu & konversi pecahan, rasio & diskon bertingkat, pemodelan cerita, data tabel, dan pola bilangan.",
+        "meta": ["5 pilar", "41 slide", "30 soal", "30 ⭐"],
+        "primary": ("Buka Slide", "Materi/03 - Penalaran Kuantitatif (Pertemuan 09)/Slide Interaktif - Penalaran Kuantitatif (P09).html"),
+        "extras": [],
+    },
+    {
+        "num": "04",
         "eyebrow": "UTBK / SNBT Reg 3 · 2026/2027",
         "kind": "bank",
         "format": "HTML · PDF · PPTX",
@@ -59,15 +71,15 @@ CATALOG = [
         "title": "Bank Soal UTBK/SNBT",
         "desc": "29 soal Penalaran Umum terurut Easy → Medium → Hard dengan timer adaptif, reveal bertahap, serta versi PDF & PPTX.",
         "meta": ["29 soal A–E", "Easy · Medium · Hard", "90 panel"],
-        "primary": ("Buka Slide", "Materi/03 - Bank Soal UTBK SNBT (29 Soal)/Slide Interaktif - Bank Soal UTBK SNBT.html"),
+        "primary": ("Buka Slide", "Materi/04 - Bank Soal UTBK SNBT (29 Soal)/Slide Interaktif - Bank Soal UTBK SNBT.html"),
         "extras": [
-            ("PDF", "Materi/03 - Bank Soal UTBK SNBT (29 Soal)/Presentasi - Bank Soal UTBK SNBT.pdf"),
-            ("PPTX", "Materi/03 - Bank Soal UTBK SNBT (29 Soal)/Presentasi - Bank Soal UTBK SNBT.pptx"),
-            ("Soal Asli", "Materi/03 - Bank Soal UTBK SNBT (29 Soal)/Bahan Referensi/Soal Asli Bank Soal (PDF).pdf"),
+            ("PDF", "Materi/04 - Bank Soal UTBK SNBT (29 Soal)/Presentasi - Bank Soal UTBK SNBT.pdf"),
+            ("PPTX", "Materi/04 - Bank Soal UTBK SNBT (29 Soal)/Presentasi - Bank Soal UTBK SNBT.pptx"),
+            ("Soal Asli", "Materi/04 - Bank Soal UTBK SNBT (29 Soal)/Bahan Referensi/Soal Asli Bank Soal (PDF).pdf"),
         ],
     },
     {
-        "num": "04",
+        "num": "05",
         "eyebrow": "Microteaching · 20 Menit",
         "kind": "microteaching",
         "format": "Modul & Papan Tulis",
@@ -75,10 +87,10 @@ CATALOG = [
         "title": "Microteaching Silogisme",
         "desc": "Modul ajar akademis & RPP, 12 slide naskah mengajar word-for-word, serta cetak biru 3 siklus papan tulis tiga kolom.",
         "meta": ["Modul PDF", "12 slide naskah", "3 siklus papan"],
-        "primary": ("Buka Modul PDF", "Materi/04 - Microteaching Silogisme/Modul Ajar - Silogisme.pdf"),
+        "primary": ("Buka Modul PDF", "Materi/05 - Microteaching Silogisme/Modul Ajar - Silogisme.pdf"),
         "extras": [
-            ("Slide PDF", "Materi/04 - Microteaching Silogisme/Slide & Naskah Papan Tulis - Silogisme.pdf"),
-            ("PPTX", "Materi/04 - Microteaching Silogisme/Slide & Naskah Papan Tulis - Silogisme.pptx"),
+            ("Slide PDF", "Materi/05 - Microteaching Silogisme/Slide & Naskah Papan Tulis - Silogisme.pdf"),
+            ("PPTX", "Materi/05 - Microteaching Silogisme/Slide & Naskah Papan Tulis - Silogisme.pptx"),
         ],
     },
 ]
@@ -218,7 +230,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{{outline:2px solid var(
         <span class="brand-txt">Brain Academy &middot; Penalaran Umum</span>
       </div>
       <div class="nav-right">
-        <span class="nav-stat"><b>4</b> Paket &middot; <b>94</b> Soal</span>
+        <span class="nav-stat"><b>5</b> Paket &middot; <b>124</b> Soal</span>
         <div class="search-wrap">
           <input type="search" class="search-in" id="search-in" placeholder="Cari materi..." oninput="applyFilter()" aria-label="Cari materi">
           <span class="search-kbd">/</span>

@@ -868,7 +868,7 @@ def build_pptx_from_pdf(pdf_path, pptx_path):
 
 
 def main():
-    out_dir = ROOT / "Materi" / "03 - Bank Soal UTBK SNBT (29 Soal)"
+    out_dir = ROOT / "Materi" / "04 - Bank Soal UTBK SNBT (29 Soal)"
     out_dir.mkdir(parents=True, exist_ok=True)
     ref_dir = out_dir / "Bahan Referensi"
     ref_dir.mkdir(parents=True, exist_ok=True)
